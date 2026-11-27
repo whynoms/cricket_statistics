@@ -8,7 +8,7 @@ I am a cricket fan and the website, Cricinfo, has many tables that are pretty di
 
 ## How It Works
 
-The following is the flowchart for the tool.
+The following is the flowchart for the tool. The first thing that a user should do is to call "./cricket_info data". This will allow the cricbuzz API to pull cricket statistics from cricinfo, and put it in the local directory for other commands to use. If this command is not yet called, any other commands will show an error message. Afterwards, you may use "./cricket_info filter <filter1> <filter2> ..." to identify data that matches your filters. One may use "asc" or "dec" to show the bottom/top values of the data, as well as -n <number> to change how many entries are shown, default being 10.
 
 ![System diagram](<CS 193 Cricket Info Flowchart.drawio (1).png>)
 
@@ -20,22 +20,17 @@ The following is the flowchart for the tool.
 ## Setup
 
 ```bash
-git clone https://github.com/you/cricket_statistics.git
+git clone https://github.com/whynoms/cricket_statistics.git
 cd cricket_statistics
 ```
 
 ## Usage
-
-How to actually run the thing, with examples.
 
 ```bash
 ./cricket_info arg1 arg2 arg3
 ```
 
 ## Roadmap
-
-Features you haven't built yet but plan to (pull these from your
-"Schedule" quadrant in the Eisenhower Matrix).
 
 - [ ] Allow for multiple filters to be put in
 - [ ] Real time statistics from current games
