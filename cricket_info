@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# Usage message if user does not input any arguments
+if [ $# -eq 0 ]; then
+  echo "Usage: ./cricket_info {data|filter} ..."
+  echo "Use ./cricket_info -help for a complete list of commands"
+  exit 1
+fi
+
+
+# Use the crickbuzz API to gather the data
+if [ "$1" = "data"]; then
+  if [ $# -neq 1]; then
+    echo "Usage: ./cricket_info data"
+  else
+  fi
+fi
+    
