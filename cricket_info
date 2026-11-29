@@ -1,4 +1,5 @@
 #!/bin/bash
+source ./api_things.env
 
 # Usage message if user does not input any arguments
 if [ $# -eq 0 ]; then
@@ -15,7 +16,7 @@ if [ "$1" = "-help" ]; then
     elif [ "$2" = "filter" ]; then
       echo "\"./cricket_info filter {team|player} filter1 ...\" will filter data and give records of players/teams that are top of their rankings."
     else
-      echo "Use either data or filter as an argument for this script."
+      echo "Use either data or filter as a second argument for this script."
     fi
   else
     echo "Use either data or filter as a second argument for this script."
@@ -25,6 +26,52 @@ if [ "$1" = "-help" ]; then
 elif [ "$1" = "data" ]; then
   if [ $# -ne 1 ]; then
     echo "Usage: ./cricket_info data"
-  fi
+  else
+    DATA_TYPE="mostRuns"
+    curl -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "$DATA_TYPE.json"
+    DATA_TYPE="highestScore"
+    curl -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "$DATA_TYPE.json"
+    DATA_TYPE="highestSr"
+    curl -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "$DATA_TYPE.json"
+    DATA_TYPE="mostHundreds"
+    curl -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "$DATA_TYPE.json"
+    DATA_TYPE="mostFours"
+    curl -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "$DATA_TYPE.json"
+    DATA_TYPE="mostSixes"
+    curl -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "$DATA_TYPE.json"
+    DATA_TYPE="mostWickets"
+    curl -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "$DATA_TYPE.json"
+    DATA_TYPE="lowestAvg"
+    curl -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "$DATA_TYPE.json"
+    DATA_TYPE="lowestEcon"
+    curl -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "$DATA_TYPE.json"
+    fi
 fi
     
