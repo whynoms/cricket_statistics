@@ -7,10 +7,24 @@ if [ $# -eq 0 ]; then
   exit 1
 fi
 
+# Help message shown if user wants deeper knowledge of commands possible
+if [ "$1" = "-help" ]; then
+  if [ $# -eq 2 ]; then
+    if [ "$1" = "data" ]; then
+      echo "\"./cricket_info data\" will create and update (if necessary) local data obtained from the cricbuzz API."
+    else if [ "$1" = "filter" ]; then
+      echo "\"./cricket_info filter {team|player} filter1 ...\" will filter data and give records of players/teams that are \
+      top of their rankings."
+    else 
+      echo "Use either data or filter as an argument for this script."
+    fi
+  else
+    echo "Use either data or filter as a second argument for this script."
+  fi
 
 # Use the crickbuzz API to gather the data
-if [ "$1" = "data"]; then
-  if [ $# -neq 1]; then
+else if [ "$1" = "data" ]; then
+  if [ $# -ne 1 ]; then
     echo "Usage: ./cricket_info data"
   else
   fi
