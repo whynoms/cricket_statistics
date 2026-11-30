@@ -10,6 +10,8 @@ I am a cricket fan and the website, Cricinfo, has many tables that are pretty di
 
 The following is the flowchart for the tool. The first thing that a user should do is to call "./cricket_info data". This will allow the cricbuzz API to pull cricket statistics from cricinfo, and put it in the local directory, in the data/ folder for other commands to use. If this command is not yet called, any other commands will show an error message. Afterwards, you may use "./cricket_info filter <filter1> <filter2> ..." to identify data that matches your filters. One may use -n <number> to change how many entries are shown, default being 10.
 
+Multiple filters may be useful to the user, these include: Record type, game type, year, team, and opponent. Use the -help command to get a further knowledge of the range of these.
+
 NOTE: One must install jq to filter the data locally with bash. The intended usage of the script is meant to be on Linux native computers, as well as MacOS. Windows is harder, as you must change the location of where bash is, and install jq a different way.
 - Ubuntu/Debian: ``sudo apt install jq``
 - MacOS: ``brew install jq``
@@ -46,7 +48,7 @@ More information is available through running
 - [X] Use Crawlora API with a decidated key to download data locally
 - [X] Filter by one statistic (runs, wickets, wins)
 - [X] Number of entries requested
-- [ ] Allow for multiple filters to be put in
+- [X] Allow for multiple filters to be put in
 - [ ] Real time statistics from current games
 
 ## Author
