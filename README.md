@@ -17,7 +17,7 @@ NOTE: One must install jq to filter the data locally with bash. The intended usa
 - MacOS: ``brew install jq``
 - Windows: [here's an article about it](<https://bobbyhadz.com/blog/install-and-use-jq-on-windows>)
 
-![System diagram](<CS 193 Cricket Info Flowchart.drawio (1).png>)
+![System diagram](<CS_193_Final_Project_Diagram.drawio.png>)
 
 ## Tech Stack
 
@@ -54,3 +54,7 @@ More information is available through running
 ## Author
 
 whynoms, [github](<https://github.com/whynoms>)
+
+## Demo
+
+[youtube](<https://youtu.be/HsmcKf9_xiw>)

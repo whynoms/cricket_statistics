@@ -81,7 +81,7 @@ elif [ "$1" = "data" ]; then
 
 # Filter command for user to use locally AFTER they have ran data. If data has not been ran before (.json files not available) then prompt user to run data. Note, this has working progress on multi-filtering on this branch
 elif [ "$1" = "filter" ]; then
-  if ls data/*.json 1>/dev/null 2>&1; then # IMPORTANT, checks if there are any .json files, along with error checking
+  if ls ./data/*.json 1>/dev/null 2>&1; then # IMPORTANT, checks if there are any .json files, along with error checking
     if [ $# -lt 2 ]; then
       echo "Please add type of records you would like to see. Possible types are:"
       echo -e "mostRuns \nhighestScore \nhighestSr \nmostHundreds \nmostFours \nmostSixes \nmostWickets \nlowestAvg \nlowestEcon"
