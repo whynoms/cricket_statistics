@@ -46,7 +46,7 @@ More information is available through running
 - [X] Use Crawlora API with a decidated key to download data locally
 - [X] Filter by one statistic (runs, wickets, wins)
 - [X] Number of entries requested
-- [ ] Allow for multiple filters to be put in
+- [X] Allow for multiple filters to be put in
 - [ ] Real time statistics from current games
 
 ## Author
