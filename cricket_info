@@ -42,7 +42,7 @@ elif [ "$1" = "data" ]; then
       -H "x-api-key: $API_KEY" \
       -o "data/$DATA_TYPE.json"
     DATA_TYPE="highestSr"
-    curl --create_dirs -S -f \
+    curl --create-dirs -S -f \
       "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
       -H "x-api-key: $API_KEY" \
       -o "data/$DATA_TYPE.json"
@@ -98,23 +98,25 @@ elif [ "$1" = "filter" ]; then
           # This is a very confusing one liner. It starts with using --argjson to allow the NUM_ENTRIES shell variable to be put into the jq command as val. Then, we check the raw data for trying to move from the root, "..", through each of the objects and select the one that is titled "current_table". Then, with this, we will select the rows, taking the first NUM_ENTRIES values with the zeroth position (the player name).
           jq --argjson val "$NUM_ENTRIES" -r '.. | objects | select(has("current_table")) | .current_table.rows[:$val] | .[].values[0]' "data/$RECORD.json"
         else
+          # If the user requests multiple filters, then we will use the API to give us those filters as the 
+          # JSON file does not have these filters made for us.
           if [ $# -eq 3 ]; then
-            curl --create_dirs -S -f \
+            curl --create-dirs -S -f \
               "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$2&format=$3" \
               -H "x-api-key: $API_KEY" \
               -o "data/filter.json"
-          if [ $# -eq 4 ]; then            
-            curl --create_dirs -S -f \
+          elif [ $# -eq 4 ]; then
+            curl --create-dirs -S -f \
               "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$2&format=$3&year=$4" \
               -H "x-api-key: $API_KEY" \
               -o "data/filter.json"
-          if [ $# -eq 5 ]; then
-            curl --create_dirs -S -f \
+          elif [ $# -eq 5 ]; then
+            curl --create-dirs -S -f \
               "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$2&format=$3&year=$4&team=$5" \
               -H "x-api-key: $API_KEY" \
               -o "data/filter.json"
-          if [ $# -eq 6 ]; then
-            curl --create_dirs -S -f \
+          elif [ $# -eq 6 ]; then
+            curl --create-dirs -S -f \
               "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$2&format=$3&year=$4&team=$5&opponent=$6" \
               -H "x-api-key: $API_KEY" \
               -o "data/filter.json"
@@ -122,8 +124,9 @@ elif [ "$1" = "filter" ]; then
             echo "Too many arguments!"
             exit 1
           fi
-          jq --argjson val "$NUM_ENTRIES" -r '.. | objects | select(has("current_table")) | .current_table.rows[:$val] | .[].values[0]' "data/filter.json" 
-     else 
+          jq --argjson val "$NUM_ENTRIES" -r '.. | objects | select(has("current_table")) | .current_table.rows[:$val] | .[].values[0]' "data/filter.json"
+       fi
+      else 
         echo "Not a valid type, possible types are:"
         echo -e "mostRuns \nhighestScore \nhighestSr \nmostHundreds \nmostFours \nmostSixes \nmostWickets \nlowestAvg \nlowestEcon"
       fi
