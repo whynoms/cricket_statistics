@@ -1,6 +1,6 @@
 # cricket_statistics
 
-A simple bash script that allows someone to get statistics directly from cricbuzz about players, teams, and all time records.
+A simple bash script that allows someone to get statistics directly from cricbuzz about players and all time records.
 
 ## The Problem
 
