@@ -29,56 +29,56 @@ elif [ "$1" = "data" ]; then
   else
     DATA_TYPE="mostRuns"
     # These 9 curls use -S and -f to show errors on failure. Note that the API_KEY is not public, please message to obtain it for use.
-    curl -S -f \
+    curl --create-dirs -S -f \
       "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
       -H "x-api-key: $API_KEY" \
-      -o "$DATA_TYPE.json"
+      -o "data/$DATA_TYPE.json"
     DATA_TYPE="highestScore"
-    curl -S -f \
+    curl --create-dirs -S -f \
       "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
       -H "x-api-key: $API_KEY" \
-      -o "$DATA_TYPE.json"
+      -o "data/$DATA_TYPE.json"
     DATA_TYPE="highestSr"
-    curl -S -f \
+    curl --create-dirs -S -f \
       "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
       -H "x-api-key: $API_KEY" \
-      -o "$DATA_TYPE.json"
+      -o "data/$DATA_TYPE.json"
     DATA_TYPE="mostHundreds"
-    curl -S -f \
+    curl --create-dirs -S -f \
       "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
       -H "x-api-key: $API_KEY" \
-      -o "$DATA_TYPE.json"
+      -o "data/$DATA_TYPE.json"
     DATA_TYPE="mostFours"
-    curl -S -f \
+    curl --create-dirs -S -f \
       "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
       -H "x-api-key: $API_KEY" \
-      -o "$DATA_TYPE.json"
+      -o "data/$DATA_TYPE.json"
     DATA_TYPE="mostSixes"
-    curl -S -f \
+    curl --create-dirs -S -f \
       "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
       -H "x-api-key: $API_KEY" \
-      -o "$DATA_TYPE.json"
+      -o "data/$DATA_TYPE.json"
     DATA_TYPE="mostWickets"
-    curl -S -f \
+    curl --create-dirs -S -f \
       "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
       -H "x-api-key: $API_KEY" \
-      -o "$DATA_TYPE.json"
+      -o "data/$DATA_TYPE.json"
     DATA_TYPE="lowestAvg"
-    curl -S -f \
+    curl --create-dirs -S -f \
       "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
       -H "x-api-key: $API_KEY" \
-      -o "$DATA_TYPE.json"
+      -o "data/$DATA_TYPE.json"
     DATA_TYPE="lowestEcon"
-    curl -S -f \
+    curl --create-dirs -S -f \
       "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
       -H "x-api-key: $API_KEY" \
-      -o "$DATA_TYPE.json"
+      -o "data/$DATA_TYPE.json"
     fi
 
 
 # Filter command for user to use locally AFTER they have ran data. If data has not been ran before (.json files not available) then prompt user to run data. Note, this does not have multi filtering on the main branch.
 elif [ "$1" = "filter" ]; then
-  if ls *.json 1>/dev/null 2>&1; then # IMPORTANT, checks if there are any .json files, along with error checking
+  if ls ./data/*.json 1>/dev/null 2>&1; then # IMPORTANT, checks if there are any .json files, along with error checking
     if [ $# -lt 2 ]; then
       echo "Please add type of records you would like to see. Possible types are:"
       echo -e "mostRuns \nhighestScore \nhighestSr \nmostHundreds \nmostFours \nmostSixes \nmostWickets \nlowestAvg \nlowestEcon"
@@ -92,7 +92,7 @@ elif [ "$1" = "filter" ]; then
           NUM_ENTRIES=$4
         fi
         # This is a very confusing one liner. It starts with using --argjson to allow the NUM_ENTRIES shell variable to be put into the jq command as val. Then, we check the raw data for trying to move from the root, "..", through each of the objects and select the one that is titled "current_table". Then, with this, we will select the rows, taking the first NUM_ENTRIES values with the zeroth position (the player name).
-        jq --argjson val "$NUM_ENTRIES" -r '.. | objects | select(has("current_table")) | .current_table.rows[:$val] | .[].values[0]' "$RECORD.json"
+        jq --argjson val "$NUM_ENTRIES" -r '.. | objects | select(has("current_table")) | .current_table.rows[:$val] | .[].values[0]' "data/$RECORD.json"
       else 
         echo "Not a valid type, possible types are:"
         echo -e "mostRuns \nhighestScore \nhighestSr \nmostHundreds \nmostFours \nmostSixes \nmostWickets \nlowestAvg \nlowestEcon"

@@ -1,3 +1,4 @@
 api_things.env
 *~
 *.json
+dirs/*
