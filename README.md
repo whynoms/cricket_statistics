@@ -30,6 +30,7 @@ NOTE: One must install jq to filter the data locally with bash. The intended usa
 ```bash
 git clone https://github.com/whynoms/cricket_statistics.git
 cd cricket_statistics
+sudo apt install jq
 ```
 
 ## Usage
@@ -40,6 +41,20 @@ cd cricket_statistics
 More information is available through running
 ```bash
 ./cricket_info -help
+```
+Example input (assuming local data has already been obtained):
+```bash
+./cricket_info filter mostRuns
+Sachin Tendulkar
+Virat Kohli
+Kumar Sangakkara
+Ricky Ponting
+Sanath Jayasuriya
+Mahela Jayawardene
+Rohit Sharma
+Inzamam-ul-Haq
+Jacques Kallis
+Sourav Ganguly
 ```
 
 ## Roadmap

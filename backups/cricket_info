@@ -1,0 +1,138 @@
+#!/bin/bash
+source ./api_things.env
+
+# Usage message if user does not input any arguments
+if [ $# -eq 0 ]; then
+  echo "Usage: ./cricket_info {data|filter} ..."
+  echo "Use ./cricket_info -help for a complete list of commands"
+  exit 1
+fi
+
+# Help message shown if user wants deeper knowledge of commands possible
+if [ "$1" = "-help" ]; then
+  if [ $# -eq 2 ]; then
+    if [ "$2" = "data" ]; then
+      echo "\"./cricket_info data\" will create and update (if necessary) local data obtained from the cricbuzz API."
+    elif [ "$2" = "filter" ]; then
+      echo "\"./cricket_info filter filter1 ...\" will filter data and give records of players that are top of their rankings."
+      echo "If using only one filter, you may use -n <num> after the record type. If using multiple filters, this is not yet implemented. For instance, \"./cricket_info filter mostRuns -n 5\" gives the top 5 players with most runs."
+      echo -e "For multiple filters, use statistic {given in filter's help}\nformat {test|odi|t20}\nyear {1937-2026}\nteam {all|2 (India)|3 (Pakistan)|4 (Australia)|5 (Sri Lanka)|6 (Bangladesh)|9 (England)|10 (West Indies)|11 (South Africa)|13 (New Zealand)|96 (Afghanistan)\nOpponent {Same as team}"
+      echo "For instance, to filter by mostRuns, in odis, in 2000, between Bangladesh & South Africa, use ./cricket_info filter mostRuns odi 2000 6 11"
+    else
+      echo "Use either data or filter as a second argument for this script."
+    fi
+  else
+    echo "Use either data or filter as a second argument for this script."
+  fi
+
+# Use the crickbuzz API to gather the data
+elif [ "$1" = "data" ]; then
+  if [ $# -ne 1 ]; then
+    echo "Usage: ./cricket_info data"
+  else
+    DATA_TYPE="mostRuns"
+    # These 9 curls use -S and -f to show errors on failure. Note that the API_KEY is not public, please message to obtain it for use.
+    curl --create-dirs -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "data/$DATA_TYPE.json"
+    DATA_TYPE="highestScore"
+    curl --create-dirs -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "data/$DATA_TYPE.json"
+    DATA_TYPE="highestSr"
+    curl --create-dirs -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "data/$DATA_TYPE.json"
+    DATA_TYPE="mostHundreds"
+    curl --create-dirs -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "data/$DATA_TYPE.json"
+    DATA_TYPE="mostFours"
+    curl --create-dirs -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "data/$DATA_TYPE.json"
+    DATA_TYPE="mostSixes"
+    curl --create-dirs -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "data/$DATA_TYPE.json"
+    DATA_TYPE="mostWickets"
+    curl --create-dirs -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "data/$DATA_TYPE.json"
+    DATA_TYPE="lowestAvg"
+    curl --create-dirs -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "data/$DATA_TYPE.json"
+    DATA_TYPE="lowestEcon"
+    curl --create-dirs -S -f \
+      "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$DATA_TYPE&format=odi" \
+      -H "x-api-key: $API_KEY" \
+      -o "data/$DATA_TYPE.json"
+    fi
+
+
+# Filter command for user to use locally AFTER they have ran data. If data has not been ran before (.json files not available) then prompt user to run data. Note, this has working progress on multi-filtering on this branch
+elif [ "$1" = "filter" ]; then
+  if ls ./data/*.json 1>/dev/null 2>&1; then # IMPORTANT, checks if there are any .json files, along with error checking
+    if [ $# -lt 2 ]; then
+      echo "Please add type of records you would like to see. Possible types are:"
+      echo -e "mostRuns \nhighestScore \nhighestSr \nmostHundreds \nmostFours \nmostSixes \nmostWickets \nlowestAvg \nlowestEcon"
+    else
+      RECORD="$2"
+      NUM_ENTRIES=10
+      if [[ ("$2" == "mostRuns") || ("$2" == "highestScore") || ("$2" == "highestSr") || \
+        ("$2" == "mostHundreds") || ("$2" == "mostFours") || ("$2" == "mostSixes")  || \
+        ("$2" == "mostWickets") || ("$2" == "lowestAvg") || ("$2" == "lowestEcon") ]]; then
+        if [ "$3" = "-n" ]; then
+          NUM_ENTRIES=$4
+        fi
+        if [[ $# -eq 2 || (($# -eq 4) && ("$3" = "-n")) ]]; then
+          # This is a very confusing one liner. It starts with using --argjson to allow the NUM_ENTRIES shell variable to be put into the jq command as val. Then, we check the raw data for trying to move from the root, "..", through each of the objects and select the one that is titled "current_table". Then, with this, we will select the rows, taking the first NUM_ENTRIES values with the zeroth position (the player name).
+          jq --argjson val "$NUM_ENTRIES" -r '.. | objects | select(has("current_table")) | .current_table.rows[:$val] | .[].values[0]' "data/$RECORD.json"
+        else
+          # If the user requests multiple filters, then we will use the API to give us those filters as the 
+          # JSON file does not have these filters made for us.
+          if [ $# -eq 3 ]; then
+            curl --create-dirs -S -f \
+              "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$2&format=$3" \
+              -H "x-api-key: $API_KEY" \
+              -o "data/filter.json"
+          elif [ $# -eq 4 ]; then
+            curl --create-dirs -S -f \
+              "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$2&format=$3&year=$4" \
+              -H "x-api-key: $API_KEY" \
+              -o "data/filter.json"
+          elif [ $# -eq 5 ]; then
+            curl --create-dirs -S -f \
+              "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$2&format=$3&year=$4&team=$5" \
+              -H "x-api-key: $API_KEY" \
+              -o "data/filter.json"
+          elif [ $# -eq 6 ]; then
+            curl --create-dirs -S -f \
+              "https://api.crawlora.net/api/v1/cricbuzz/records?stat=$2&format=$3&year=$4&team=$5&opponent=$6" \
+              -H "x-api-key: $API_KEY" \
+              -o "data/filter.json"
+          else
+            echo "Too many arguments!"
+            exit 1
+          fi
+          jq --argjson val "$NUM_ENTRIES" -r '.. | objects | select(has("current_table")) | .current_table.rows[:$val] | .[].values[0]' "data/filter.json"
+       fi
+      else 
+        echo "Not a valid type, possible types are:"
+        echo -e "mostRuns \nhighestScore \nhighestSr \nmostHundreds \nmostFours \nmostSixes \nmostWickets \nlowestAvg \nlowestEcon"
+      fi
+    fi
+  else
+    echo "\"./cricket_info data\" has not been ran yet, run it before filtering."
+  fi
+fi
+    

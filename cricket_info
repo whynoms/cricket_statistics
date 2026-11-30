@@ -15,7 +15,7 @@ if [ "$1" = "-help" ]; then
       echo "\"./cricket_info data\" will create and update (if necessary) local data obtained from the cricbuzz API."
     elif [ "$2" = "filter" ]; then
       echo "\"./cricket_info filter filter1 ...\" will filter data and give records of players that are top of their rankings."
-      echo "If using only one filter, you may use -n <num> after the record type. If using multiple filters, this is not yet implemented."
+      echo "If using only one filter, you may use -n <num> after the record type. If using multiple filters, this is not yet implemented. For instance, \"./cricket_info filter mostRuns -n 5\" gives the top 5 players with most runs."
       echo -e "For multiple filters, use statistic {given in filter's help}\nformat {test|odi|t20}\nyear {1937-2026}\nteam {all|2 (India)|3 (Pakistan)|4 (Australia)|5 (Sri Lanka)|6 (Bangladesh)|9 (England)|10 (West Indies)|11 (South Africa)|13 (New Zealand)|96 (Afghanistan)\nOpponent {Same as team}"
       echo "For instance, to filter by mostRuns, in odis, in 2000, between Bangladesh & South Africa, use ./cricket_info filter mostRuns odi 2000 6 11"
     else
